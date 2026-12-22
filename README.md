@@ -1,10 +1,14 @@
-<p align="center"><img src="assets/banner.png" alt="ui-unslopper: your coding agent's UI, without the AI look" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="ui-unslopper: a blue pencil for your coding agent's UI" width="100%"></p>
+
+```sh
+npx skills add smaffan21/ui-unslopper
+```
 
 **ui-unslopper** is a skill for coding agents (Claude Code, Codex, Cursor and others) that stops them shipping UI that looks AI-made.
 
 Ask an agent for a landing page with no direction and you get the average of every page it has seen: Inter, a purple gradient, a soft shadow under every card, a pill on every row, three icons in tinted squares, "Supercharge your workflow". ui-unslopper replaces those defaults with a process: look at real products first, plan before touching anything, build a design system the user approves, and check the result before calling it done.
 
-<p align="center"><img src="assets/before-after.png" alt="A card an agent makes by default next to the same card after ui-unslopper" width="100%"></p>
+<p align="center"><img src="assets/before-after.png" alt="A card an agent makes by default, marked up in blue pencil, next to the same card after ui-unslopper" width="100%"></p>
 
 ## How it works
 
@@ -34,15 +38,32 @@ Everything else is open. A phone app for parents, a trading dashboard and a fash
 
 ## Install
 
-Needs Node 18 or newer and git. The screenshot and reference-capture scripts need Node 22 and Chrome, Edge or Chromium.
+```sh
+npx skills add smaffan21/ui-unslopper
+```
+
+That installs the skill for Claude Code, Codex, Cursor and the other agents the [skills CLI](https://github.com/vercel-labs/skills) supports. ui-unslopper calls seven design skills by other authors; install the ones you don't have the same way:
+
+```sh
+npx skills add emilkowalski/skill --skill emil-design-eng
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add pbakaus/impeccable --skill impeccable
+npx skills add anthropics/skills --skill frontend-design
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines
+npx skills add anthropics/knowledge-work-plugins --skill ux-copy
+npx skills add hardikpandya/stop-slop
+```
+
+If one is missing, the skill says so and carries on with the rest.
+
+**Or everything in one go,** with this repo's installer (needs git and Node 18 or newer):
 
 ```sh
 git clone https://github.com/smaffan21/ui-unslopper.git
-cd ui-unslopper
-node install.mjs
+node ui-unslopper/install.mjs
 ```
 
-It installs `ui-unslopper` for every agent it finds (`~/.claude/skills` for Claude Code, `~/.agents/skills` for Codex), then fetches the skills it works with from their authors' own repositories. It never overwrites a skill folder it did not create.
+It installs ui-unslopper and fetches the seven companions from their authors' repositories, for Claude Code (`~/.claude/skills`) and Codex (`~/.agents/skills`). It never overwrites a skill folder it did not create.
 
 | Option | Does |
 | --- | --- |
@@ -53,7 +74,7 @@ It installs `ui-unslopper` for every agent it finds (`~/.claude/skills` for Clau
 | `--dry-run` | Show what would change |
 | `--uninstall` | Remove everything it added |
 
-**Cursor and other agents:** copy `skills/ui-unslopper` into the project's `.cursor/skills` or `.agents/skills`, or paste `skills/ui-unslopper/SKILL.md` into your rules and point it at the folder.
+The screenshot and reference-capture scripts need Node 22 and Chrome, Edge or Chromium.
 
 ## Use it
 
@@ -102,6 +123,6 @@ ui-unslopper is the process; these skills do a lot of the work inside it, and th
 
 ## Licence
 
-MIT for ui-unslopper. The companion skills keep their own licences. Brand assets are in `assets/` and their source is `brand/index.html` (`node brand/render.mjs` re-renders them).
+MIT for ui-unslopper. The companion skills keep their own licences. Brand assets are in `assets/`; their source is `brand/index.html` (`node brand/render.mjs` re-renders them), and the reference study behind them is `brand/references/ANALYSIS.md`.
 
 Made by [Syed Affan](https://x.com/smaffan21).

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ui-unslopper: brand directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Familjen+Grotesk:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--ink-2:#4b4b47;--ink-3:#85857f;--paper:#fff;--paper-2:#f2f2ef;--line:#e2e2dd;--cobalt:#1d3bff;--pencil:#2346e8}
+*{box-sizing:border-box;margin:0}
+body{background:#cfcfca;padding:32px;display:grid;gap:28px;justify-items:start;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--ink)}
+.switch{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:#cfcfca;padding:6px 0}
+.switch button{font:600 15px/1 "Schibsted Grotesk";border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:10px 14px;cursor:pointer}
+.switch button.on{background:var(--ink);color:#fff}
+.dir{display:grid;gap:28px}
+.dir[hidden]{display:none}
+.frame{background:var(--paper);position:relative;overflow:hidden}
+.note{font:500 14px/1.4 "Schibsted Grotesk";color:#333;max-width:1600px}
+.note b{font-weight:700}
+
+/* shared slop card */
+.slop-card{width:330px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -12px rgba(88,40,220,.35),0 0 0 1px rgba(120,80,255,.15);font-family:Inter,sans-serif;overflow:hidden;text-align:center}
+.slop-card .top{height:110px;background:linear-gradient(135deg,#7c3aed,#db2777 70%,#f59e0b);position:relative}
+.slop-card .top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.45),transparent 55%)}
+.slop-card .body{padding:20px 24px 24px}
+.slop-card .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7c3aed;background:#f1eaff;border-radius:999px;padding:6px 12px;margin-top:-38px;position:relative;box-shadow:0 6px 16px rgba(124,58,237,.25)}
+.slop-card h3{font-size:23px;font-weight:800;margin-top:12px;letter-spacing:-.02em;background:linear-gradient(90deg,#6d28d9,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slop-card p{font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.5}
+.slop-card .tiles{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.slop-card .tile{width:52px;height:52px;border-radius:16px;background:#f3edff;display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px rgba(124,58,237,.18)}
+.slop-card .gbtn{margin-top:20px;border-radius:999px;padding:13px 0;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 10px 30px rgba(219,39,119,.45)}
+
+/* ===== A. Receipts ===== */
+.a{font-family:"IBM Plex Sans",sans-serif}
+.a .mono{font-family:"IBM Plex Mono",monospace}
+#a-banner{width:1600px;height:900px;display:grid;grid-template-columns:1fr 620px;padding:0 110px;gap:80px;align-items:center}
+.a .wm{display:flex;align-items:center;gap:18px;font:700 64px/1 "IBM Plex Sans";letter-spacing:-.035em}
+.a .wm svg{width:62px;height:62px}
+.a h1{font:600 52px/1.06 "IBM Plex Sans";letter-spacing:-.03em;margin-top:56px;max-width:700px}
+.a .sub{font-size:21px;line-height:1.5;color:var(--ink-2);margin-top:22px;max-width:640px}
+.a .cmd{margin-top:36px;display:inline-flex;gap:12px;align-items:center;border:1.5px solid var(--ink);border-radius:8px;padding:15px 18px;font:500 16px/1 "IBM Plex Mono"}
+.a .cmd b{color:var(--cobalt);font-weight:500}
+.receipt{background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:28px 30px 26px;font-family:"IBM Plex Mono";font-size:15px;line-height:1.45;position:relative}
+.receipt .hd{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--ink-3)}
+.receipt .title{font:600 22px/1.2 "IBM Plex Sans";margin-top:14px;letter-spacing:-.01em}
+.receipt .path{color:var(--ink-3);font-size:13px;margin-top:4px}
+.receipt ol{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px}
+.receipt li{display:grid;grid-template-columns:28px 1fr auto;align-items:baseline;gap:6px}
+.receipt li .n{color:var(--ink-3)}
+.receipt li .f{font-weight:500}
+.receipt li .s{font-size:13px;color:var(--ink-2)}
+.receipt li .ok{color:var(--cobalt);font-weight:600}
+.receipt .stamp{position:absolute;right:28px;top:62px;transform:rotate(-9deg);border:2.5px solid var(--cobalt);color:var(--cobalt);font:700 15px/1 "IBM Plex Mono";letter-spacing:.06em;padding:8px 10px;border-radius:4px}
+.receipt .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.receipt .thumb{border:1px solid var(--line);border-radius:4px;height:150px;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--paper-2)}
+.receipt .thumb small{position:absolute;left:8px;top:6px;font-size:11px;color:var(--ink-3);background:#fff;padding:1px 4px}
+.receipt .thumb .slop-card{zoom:.38}
+.receipt .thumb .mini{zoom:.42}
+.receipt .tot{display:flex;justify-content:space-between;border-top:1.5px dashed var(--ink);margin-top:22px;padding-top:14px;font-weight:600}
+
+/* clean mini card */
+.mini{width:330px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;padding:24px;font-family:"Schibsted Grotesk";text-align:left}
+.mini .k{font-size:14px;color:var(--ink-3)}
+.mini h3{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.mini p{font-size:15px;color:var(--ink-2);margin-top:8px;line-height:1.45}
+.mini .days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:18px}
+.mini .days i{aspect-ratio:1;border-radius:3px;background:var(--ink)}
+.mini .days i.o{background:var(--line)}
+.mini .days i.t{background:var(--cobalt)}
+.mini .btn{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:8px;padding:11px 15px}
+
+/* ===== B. Blue pencil ===== */
+#b-banner{width:1600px;height:900px;display:grid;grid-template-columns:640px 1fr;padding:0 0 0 110px;gap:40px;align-items:center}
+.b .wm{display:flex;align-items:center;gap:20px;font:800 70px/1 "Schibsted Grotesk";letter-spacing:-.04em}
+.b .wm svg.mk{width:70px;height:70px}
+.b .wm .slop{position:relative}
+.b .wm .slop svg{position:absolute;left:-10%;top:8%;width:120%;height:84%;overflow:visible}
+.b h1{font:500 54px/1.05 "Newsreader";letter-spacing:-.02em;margin-top:56px}
+.b .sub{font-size:21px;line-height:1.5;color:var(--ink-2);margin-top:22px;max-width:560px}
+.b .modes{margin-top:30px;font-size:18px;font-weight:600;display:flex;gap:22px}
+.b .modes span{color:var(--ink-3);font-weight:500}
+.b .desk{position:relative;height:900px;display:grid;place-items:center;background:var(--paper-2)}
+.b .desk .slop-card{zoom:1.12}
+.b .marks{position:absolute;inset:0;pointer-events:none}
+.b .marks text{font:500 23px "Newsreader";font-style:italic;fill:var(--pencil)}
+
+/* ===== C. Subtract ===== */
+#c-banner{width:1600px;height:900px;display:grid;grid-template-columns:650px 1fr;padding:0 0 0 110px;align-items:center}
+.c .wm{display:flex;align-items:center;gap:18px;font:700 68px/1 "Familjen Grotesk";letter-spacing:-.035em}
+.c .wm svg{width:66px;height:66px}
+.c h1{font:600 54px/1.04 "Familjen Grotesk";letter-spacing:-.03em;margin-top:56px}
+.c .sub{font:400 21px/1.5 "Familjen Grotesk";color:var(--ink-2);margin-top:22px;max-width:560px}
+.c .cmd{margin-top:34px;display:inline-flex;gap:12px;border:1.5px solid var(--ink);border-radius:8px;padding:15px 18px;font:500 16px/1 "IBM Plex Mono"}
+.c .cmd b{color:var(--cobalt);font-weight:500}
+.c .stage{position:relative;height:900px;perspective:2200px}
+.c .iso{position:absolute;left:50%;top:54%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-38deg)}
+.c .layer{position:absolute;left:-180px;top:-120px;width:360px;height:240px;border-radius:14px;transform-style:preserve-3d}
+.c .l-base{background:#fff;border:2px solid var(--ink)}
+.c .l-base .in{position:absolute;inset:26px;display:grid;align-content:start;gap:10px;font-family:"Schibsted Grotesk"}
+.c .l-base .t{font-size:28px;font-weight:700;letter-spacing:-.03em}
+.c .l-base .r{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:6px}
+.c .l-base .r i{aspect-ratio:1;background:var(--ink);border-radius:2px}
+.c .l-base .r i.o{background:var(--line)}
+.c .l-base .r i.t{background:var(--cobalt)}
+.c .l-base .b{justify-self:start;background:var(--ink);color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:9px 12px;margin-top:8px}
+.c .l-off{border:1.5px dashed rgba(18,18,18,.35)}
+.c .l-shadow{background:rgba(110,60,230,.16);filter:blur(10px);border:none}
+.c .l-grad{background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(219,39,119,.5) 70%,rgba(245,158,11,.5));border:none}
+.c .l-deco{border:none}
+.c .l-deco .p{position:absolute;left:110px;top:26px;font:600 12px Inter;letter-spacing:.14em;color:#7c3aed;background:#f1eaff;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+.c .l-deco .e{position:absolute;font-size:30px}
+.c .tag{position:absolute;font:600 15px/1 "IBM Plex Mono";color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:7px 9px;white-space:nowrap}
+.c .tag b{color:var(--cobalt)}
+
+/* marks tiles */
+.mark-tile{width:600px;height:600px;display:grid;place-items:center}
+.mark-tile svg{width:380px;height:380px}
+</style>
+</head>
+<body>
+
+<div class="switch" role="tablist">
+  <button data-d="a" class="on">A. Receipts</button>
+  <button data-d="b">B. Blue pencil</button>
+  <button data-d="c">C. Subtract</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    </filter>
+    <!-- A: five phases as a ledger; the last ticked -->
+    <symbol id="mark-a" viewBox="0 0 64 64">
+      <rect x="9" y="5" width="46" height="54" rx="4" fill="#fff" stroke="#121212" stroke-width="4"/>
+      <path d="M18 18h20M18 27h24M18 36h16" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+      <path d="M18 47.5l5 5 11-11" fill="none" stroke="#1d3bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- B: the proofreader's delete mark (dele), drawn in blue pencil -->
+    <symbol id="mark-b" viewBox="0 0 64 64">
+      <path d="M8 40 C 20 22, 34 14, 44 16 C 54 18, 54 32, 44 34 C 36 36, 33 26, 41 22 C 47 19, 56 24, 57 34 C 58 43, 52 52, 44 56" fill="none" stroke="#2346e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"/>
+    </symbol>
+    <!-- C: a stack of plates with the top ones lifted away -->
+    <symbol id="mark-c" viewBox="0 0 64 64">
+      <path d="M32 54 L58 41 L32 28 L6 41 Z" fill="#fff" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M32 34 L58 21 L32 8 L6 21 Z" fill="none" stroke="#1d3bff" stroke-width="4" stroke-dasharray="6 5" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="slop">
+  <div class="slop-card"><div class="top"></div><div class="body">
+    <span class="pill">✨ New · AI powered</span>
+    <h3>Supercharge your reading</h3>
+    <p>Unlock seamless progress with smart, effortless insights.</p>
+    <div class="tiles"><div class="tile">⚡</div><div class="tile">🧠</div><div class="tile">🚀</div></div>
+    <div class="gbtn">Get started →</div>
+  </div></div>
+</template>
+<template id="clean">
+  <div class="mini"><div class="k">Reading, 20 pages a day</div><h3>14 days in a row</h3>
+    <p>Your longest run is 31 days. Read today to keep this one going.</p>
+    <div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+    <span class="btn">Log today's pages</span></div>
+</template>
+
+<!-- ================= A ================= -->
+<div class="dir a" data-dir="a">
+  <p class="note"><b>A. Receipts.</b> Sell the process with evidence: every run leaves a file at every step, so the brand is the run itself, printed like a receipt with the plan stamped approved and the checks totalled. Nobody in the category shows this. IBM Plex Sans and Plex Mono (paths are genuinely code), ink on white, cobalt for what passed.</p>
+  <section class="frame" id="a-banner">
+    <div>
+      <div class="wm"><svg><use href="#mark-a"/></svg>ui-unslopper</div>
+      <h1>Design work your agent can show its receipts for.</h1>
+      <p class="sub">It studies real products, writes a plan you approve, changes only what the plan says, and proves the result with checks and screenshots.</p>
+      <div class="cmd"><b>$</b> node install.mjs</div>
+    </div>
+    <div class="receipt">
+      <div class="hd"><span>UI-UNSLOPPER RUN</span><span>22 DEC 2026</span></div>
+      <div class="title">Refine: the homepage</div>
+      <div class="path">design/runs/2026-12-22-refine-homepage/</div>
+      <div class="stamp">PLAN APPROVED</div>
+      <ol>
+        <li><span class="n">1</span><span class="f">1-context.md</span><span class="s">3 screens read</span></li>
+        <li><span class="n">2</span><span class="f">2-plan.md</span><span class="s">4 files in scope</span></li>
+        <li><span class="n">3</span><span class="f">3-log.md</span><span class="s">3 rounds</span></li>
+        <li><span class="n">4</span><span class="f">4-checks.md</span><span class="s ok">all passed</span></li>
+        <li><span class="n">5</span><span class="f">5-report.md</span><span class="s">2 left, with reasons</span></li>
+      </ol>
+      <div class="thumbs"><div class="thumb"><small>before/</small><div data-t="slop"></div></div><div class="thumb"><small>after/</small><div data-t="clean"></div></div></div>
+      <div class="tot"><span>AI tells removed</span><span>11</span></div>
+    </div>
+  </section>
+  <section class="frame mark-tile" id="a-mark"><svg><use href="#mark-a"/></svg></section>
+</div>
+
+<!-- ================= B ================= -->
+<div class="dir b" data-dir="b" hidden>
+  <p class="note"><b>B. Blue pencil.</b> Editors cut copy with a blue pencil; ui-unslopper does the same to UI. The device is hand-drawn cobalt pencil marks over a slop interface: a delete loop through the gradient, the pill circled and cut, a margin note asking for a real number. The mark is the proofreader's delete sign. Schibsted Grotesk with Newsreader for the voice line.</p>
+  <section class="frame" id="b-banner">
+    <div>
+      <div class="wm"><svg class="mk"><use href="#mark-b"/></svg><span>ui-un<span class="slop">slop<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 26 C 30 18, 60 14, 98 20" fill="none" stroke="#2346e8" stroke-width="5" stroke-linecap="round" filter="url(#pencil)"/></svg></span>per</span></div>
+      <h1>A blue pencil for your coding agent's UI.</h1>
+      <p class="sub">It studies real products, plans before it touches anything, cuts what makes UI look AI-made, and checks the result.</p>
+      <div class="modes">Strategy <span>/</span> Build <span>/</span> Refine</div>
+    </div>
+    <div class="desk">
+      <div data-t="slop"></div>
+      <svg class="marks" viewBox="0 0 810 900" filter="url(#pencil)">
+        <path d="M232 292 C 320 250, 420 322, 515 272 C 556 252, 578 276, 560 292 C 546 302, 532 284, 550 272" fill="none" stroke="#2346e8" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="405" cy="370" rx="114" ry="25" fill="none" stroke="#2346e8" stroke-width="4" transform="rotate(-2 405 370)"/>
+        <path d="M519 364 C 570 352, 610 344, 645 336" fill="none" stroke="#2346e8" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="654" y="342">cut</text>
+        <path d="M306 417 L 508 413 M 342 448 L 470 446" stroke="#2346e8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M514 418 C 566 410, 606 402, 642 396" fill="none" stroke="#2346e8" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="650" y="402">say what it does</text>
+        <path d="M262 493 C 214 500, 184 512, 156 526" fill="none" stroke="#2346e8" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="34" y="542">real number?</text>
+        <path d="M298 534 L 512 594 M 512 534 L 298 594" stroke="#2346e8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M250 676 C 350 684, 460 684, 562 672" fill="none" stroke="#2346e8" stroke-width="4" stroke-linecap="round"/>
+        <text x="572" y="692">no gradient</text>
+      </svg>
+    </div>
+  </section>
+  <section class="frame mark-tile" id="b-mark"><svg><use href="#mark-b"/></svg></section>
+</div>
+
+<!-- ================= C ================= -->
+<div class="dir c" data-dir="c" hidden>
+  <p class="note"><b>C. Subtract.</b> The product takes things away, so the brand shows a UI card in an exploded view with the slop layers lifted off and labelled: the shadow, the gradient, the pill and emoji float away from a clean card. The mark is a stack of plates with the top ones removed. Familjen Grotesk, ink on white, cobalt for the clean layer.</p>
+  <section class="frame" id="c-banner">
+    <div>
+      <div class="wm"><svg><use href="#mark-c"/></svg>ui-unslopper</div>
+      <h1>Take the AI look off your agent's UI.</h1>
+      <p class="sub">A skill for Claude Code, Codex and Cursor. It studies real products, plans first, removes the slop layer by layer and checks what's left.</p>
+      <div class="cmd"><b>$</b> node install.mjs</div>
+    </div>
+    <div class="stage">
+      <div class="iso">
+        <div class="layer l-base" style="transform:translateZ(0)"><div class="in"><div style="font-size:13px;color:#85857f">Reading, 20 pages a day</div><div class="t">14 days in a row</div><div class="r"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div><div class="b">Log today's pages</div></div></div>
+        <div class="layer l-shadow" style="transform:translateZ(90px) translate(26px,26px)"></div>
+        <div class="layer l-off" style="transform:translateZ(90px)"></div>
+        <div class="layer l-grad" style="transform:translateZ(180px);opacity:.85"></div>
+        <div class="layer l-off" style="transform:translateZ(180px)"></div>
+        <div class="layer l-deco" style="transform:translateZ(270px)"><span class="p">✨ NEW · AI POWERED</span><span class="e" style="left:60px;top:120px">⚡</span><span class="e" style="left:160px;top:130px">🧠</span><span class="e" style="left:260px;top:120px">🚀</span></div>
+        <div class="layer l-off" style="transform:translateZ(270px)"></div>
+      </div>
+      <span class="tag" style="left:655px;top:205px"><b>−</b> pill and emoji</span>
+      <span class="tag" style="left:655px;top:305px"><b>−</b> purple gradient</span>
+      <span class="tag" style="left:655px;top:395px"><b>−</b> soft shadow</span>
+      <span class="tag" style="left:655px;top:485px">clean card</span>
+    </div>
+  </section>
+  <section class="frame mark-tile" id="c-mark"><svg><use href="#mark-c"/></svg></section>
+</div>
+
+<script>
+for (const el of document.querySelectorAll('[data-t]')) el.replaceWith(document.getElementById(el.dataset.t).content.cloneNode(true));
+const show = (d) => { for (const s of document.querySelectorAll('.dir')) s.hidden = s.dataset.dir !== d; for (const b of document.querySelectorAll('.switch button')) b.classList.toggle('on', b.dataset.d === d); };
+for (const b of document.querySelectorAll('.switch button')) b.onclick = () => show(b.dataset.d);
+if (location.hash) show(location.hash.slice(1));
+if (new URLSearchParams(location.search).has('all')) for (const s of document.querySelectorAll('.dir')) s.hidden = false;
+</script>
+</body>
+</html>

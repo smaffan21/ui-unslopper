@@ -69,7 +69,19 @@ Modes chain: Strategy hands over to Build; Refine can end by offering Build's de
 | `frontend-design` | General guidance while building |
 | `ux-copy`, `stop-slop` | Every word in the UI |
 
-If one is missing, say so in one line, note it in `4-checks.md`, and run the rest. Screenshots without `design-taste-frontend`: `node <skill>/scripts/capture-refs.mjs` captures any URL.
+If one is missing, say so in one line, give the user its install command, note it in `4-checks.md`, and run the rest. The commands:
+
+```
+npx skills add emilkowalski/skill --skill emil-design-eng
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add pbakaus/impeccable --skill impeccable
+npx skills add anthropics/skills --skill frontend-design
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines
+npx skills add anthropics/knowledge-work-plugins --skill ux-copy
+npx skills add hardikpandya/stop-slop
+```
+
+Screenshots without `design-taste-frontend`: `node <skill>/scripts/capture-refs.mjs` captures any URL.
 
 ## Files
 

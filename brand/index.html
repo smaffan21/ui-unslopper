@@ -6,178 +6,190 @@
 <title>ui-unslopper brand</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#111111; --ink-2:#4a4a47; --ink-3:#7a7a75;
-  --paper:#ffffff; --paper-2:#f3f3f1; --line:#e4e4e0;
-  --cobalt:#1d3bff;
-  --font:"Schibsted Grotesk",system-ui,sans-serif;
-}
+/*
+  ui-unslopper brand. Direction: the blue pencil. Editors cut copy with a blue pencil;
+  ui-unslopper does the same to UI. One background (white), ink, and one accent: pencil blue.
+  Type: Schibsted Grotesk (wordmark, UI), Newsreader (the voice line and the margin notes),
+  IBM Plex Mono (commands only).
+*/
+:root{--ink:#121212;--ink-2:#4b4b47;--ink-3:#85857f;--bg:#ffffff;--line:#e2e2dd;--pencil:#2346e8}
 *{box-sizing:border-box;margin:0}
-body{background:#d8d8d4;font-family:var(--font);color:var(--ink);padding:40px;display:grid;gap:40px;justify-items:start}
-.frame{background:var(--paper);position:relative;overflow:hidden}
-.label{font:500 13px/1 var(--font);color:#555;margin-bottom:-28px}
+body{background:#cfcfca;padding:32px;display:grid;gap:32px;justify-items:start;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--ink)}
+.frame{background:var(--bg);position:relative;overflow:hidden}
 
-/* Mark */
-.mark{display:block}
-/* Wordmark */
-.wm{display:flex;align-items:center;gap:.32em;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
-.wm .mark{width:1.05em;height:1.05em}
+/* wordmark */
+.wm{display:flex;align-items:center;gap:.26em;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.wm svg.mk{width:1em;height:1em;flex:none;overflow:visible}
 .wm .slop{position:relative}
-.wm .slop::after{content:"";position:absolute;left:-.04em;right:-.04em;top:47%;height:.08em;background:var(--cobalt);border-radius:.05em}
+.wm .slop svg{position:absolute;left:-5%;top:14%;width:110%;height:78%;overflow:visible}
 
-/* Banner 1600x900 */
-#banner{width:1600px;height:900px;display:grid;grid-template-columns:680px 1fr;align-items:center;padding:0 0 0 100px;gap:44px}
-#banner .wm{font-size:84px}
-#banner h1{font-size:44px;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:44px;max-width:620px}
-#banner p{font-size:21px;line-height:1.45;color:var(--ink-2);margin-top:22px;max-width:600px}
-.cmd{margin-top:40px;display:inline-flex;align-items:center;gap:14px;font:500 17px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5px solid var(--ink);border-radius:10px;padding:16px 20px}
-.cmd b{color:var(--cobalt);font-weight:500}
-.modes{display:flex;gap:28px;margin-top:34px;font-size:18px;font-weight:600}
+/* install box: the same command other skills use (npx skills add owner/repo) */
+.cmd{display:inline-flex;align-items:center;gap:14px;border:1.5px solid var(--ink);border-radius:10px;padding:16px 20px;font:500 19px/1 "IBM Plex Mono",monospace;color:var(--ink);background:#fff}
+.cmd b{color:var(--pencil);font-weight:500}
+.modes{display:flex;gap:22px;font-size:19px;font-weight:600}
 .modes span{color:var(--ink-3);font-weight:500}
 
-/* Compare */
-.compare{position:relative;height:900px;background:var(--paper-2);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:0 44px}
-.col{display:grid;gap:18px;justify-items:center}
-.tag{font-size:16px;font-weight:600;color:var(--ink-3)}
-.tag.after{color:var(--ink)}
-
-/* the slop card (deliberately bad) */
-.slop-card{width:330px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -12px rgba(88,40,220,.35),0 0 0 1px rgba(120,80,255,.15);font-family:Inter,sans-serif;overflow:hidden}
-.slop-card .top{height:120px;background:linear-gradient(135deg,#7c3aed,#db2777 70%,#f59e0b);position:relative}
+/* the slop card, deliberately bad */
+.pc{position:relative;width:330px}
+.slop-card{width:330px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -12px rgba(88,40,220,.35),0 0 0 1px rgba(120,80,255,.15);font-family:Inter,sans-serif;overflow:hidden;text-align:center}
+.slop-card .top{height:110px;background:linear-gradient(135deg,#7c3aed,#db2777 70%,#f59e0b);position:relative}
 .slop-card .top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.45),transparent 55%)}
-.slop-card .body{padding:22px 24px 26px;text-align:center}
-.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7c3aed;background:#f1eaff;border-radius:999px;padding:6px 12px;margin-top:-40px;position:relative;box-shadow:0 6px 16px rgba(124,58,237,.25)}
-.slop-card h3{font-size:24px;font-weight:800;margin-top:14px;letter-spacing:-.02em;background:linear-gradient(90deg,#6d28d9,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slop-card .body{padding:20px 24px 24px}
+.slop-card .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7c3aed;background:#f1eaff;border-radius:999px;padding:6px 12px;margin-top:-38px;position:relative;box-shadow:0 6px 16px rgba(124,58,237,.25)}
+.slop-card h3{font-size:23px;font-weight:800;margin-top:12px;letter-spacing:-.02em;line-height:1.15;background:linear-gradient(90deg,#6d28d9,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 .slop-card p{font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.5}
-.tiles{display:flex;justify-content:center;gap:12px;margin-top:18px}
-.tile{width:54px;height:54px;border-radius:16px;background:#f3edff;display:grid;place-items:center;color:#7c3aed;font-size:22px;box-shadow:0 8px 18px rgba(124,58,237,.18)}
-.gbtn{margin-top:22px;border-radius:999px;padding:13px 0;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 10px 30px rgba(219,39,119,.45)}
+.slop-card .tiles{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.slop-card .tile{width:52px;height:52px;border-radius:16px;background:#f3edff;display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px rgba(124,58,237,.18)}
+.slop-card .gbtn{margin-top:20px;border-radius:999px;padding:13px 0;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 10px 30px rgba(219,39,119,.45)}
+.pc svg.marks{position:absolute;left:-260px;top:-40px;width:810px;height:540px;overflow:visible;pointer-events:none}
+.marks text{font:italic 500 21px "Newsreader";fill:var(--pencil)}
+.marks path,.marks ellipse{fill:none;stroke:var(--pencil);stroke-linecap:round;stroke-linejoin:round}
 
-/* the unslopped card */
-.clean-card{width:330px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:26px 26px 24px;font-family:var(--font)}
-.clean-card .k{font-size:14px;font-weight:500;color:var(--ink-3)}
-.clean-card h3{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:8px}
-.clean-card p{font-size:15px;color:var(--ink-2);margin-top:10px;line-height:1.45}
-.days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:20px}
-.days i{aspect-ratio:1;border-radius:3px;background:var(--ink)}
-.days i.o{background:var(--line)}
-.days i.t{background:var(--cobalt)}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
-.row small{font-size:13px;color:var(--ink-3)}
-.btn{background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:8px;padding:12px 16px}
-.arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:grid;place-items:center}
+/* the same card, unslopped */
+.clean{width:330px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;padding:24px;font-family:"Schibsted Grotesk";text-align:left}
+.clean .k{font-size:14px;color:var(--ink-3)}
+.clean h3{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.05}
+.clean p{font-size:15px;color:var(--ink-2);margin-top:10px;line-height:1.45}
+.clean .days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:18px}
+.clean .days i{aspect-ratio:1;border-radius:3px;background:var(--ink)}
+.clean .days i.o{background:var(--line)}
+.clean .days i.t{background:var(--pencil)}
+.clean .row{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.clean small{font-size:13px;color:var(--ink-3)}
+.clean .btn{background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:8px;padding:11px 15px}
 
-/* Social 1280x640 */
-#social{width:1280px;height:640px;display:grid;grid-template-columns:1fr;align-content:center;padding:0 96px}
-#social .wm{font-size:96px}
-#social h1{font-size:40px;font-weight:600;letter-spacing:-.025em;margin-top:38px;max-width:900px;line-height:1.12}
-#social .modes{font-size:22px;margin-top:30px}
-#social .corner{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:1}
+/* banner 1600x900 */
+#banner{width:1600px;height:780px;display:grid;grid-template-columns:740px 1fr;padding:0 0 0 80px;align-items:center}
+#banner .wm{font-size:84px}
+#banner h1{font:500 66px/1.0 "Newsreader";letter-spacing:-.025em;margin-top:38px;max-width:660px}
+#banner .sub{font-size:23px;line-height:1.45;color:var(--ink-2);margin-top:22px;max-width:640px}
+#banner .cmd{margin-top:36px}
+#banner .modes{margin-top:30px}
+#banner .art{display:flex;align-items:center;height:780px;padding-left:178px}
+#banner .art .pc{zoom:1.2}
 
-/* Mark tile 1024 */
-#mark-tile{width:1024px;height:1024px;display:grid;place-items:center}
-#mark-tile .mark{width:640px;height:640px}
-#mark-dark{width:1024px;height:1024px;display:grid;place-items:center;background:var(--ink)}
-#mark-dark .mark{width:640px;height:640px}
-
-/* Wordmarks */
-#wordmark{width:1600px;height:400px;display:grid;place-items:center}
-#wordmark .wm{font-size:150px}
-#wordmark-dark{width:1600px;height:400px;display:grid;place-items:center;background:var(--ink);color:#fff}
-#wordmark-dark .wm{font-size:150px}
-
-/* Before/after for posts 1600x900 */
+/* before-after 1600x900 */
 #before-after{width:1600px;height:900px}
-#before-after .compare{height:900px;padding:0 220px;gap:120px}
-#before-after .slop-card,#before-after .clean-card{zoom:1.25}
-#before-after .col{gap:44px}
-#before-after .tag{font-size:20px}
-#before-after .foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center}
-#before-after .foot .wm{font-size:34px}
+#before-after .L{position:absolute;left:350px;top:84px}
+#before-after .R{position:absolute;left:1086px;top:0;bottom:90px;display:flex;align-items:center}
+#before-after .pc,#before-after .clean{zoom:1.35}
+#before-after .arrow{position:absolute;left:940px;top:330px;width:130px;height:80px;overflow:visible}
+#before-after .foot{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;gap:28px;align-items:center}
+#before-after .foot .wm{font-size:40px}
+#before-after .foot .cmd{font-size:17px;padding:12px 16px}
+
+/* social preview 1280x640 */
+#social{width:1280px;height:640px;display:grid;grid-template-columns:560px 1fr;padding-left:64px;align-items:center}
+#social .wm{font-size:62px}
+#social h1{font:500 48px/1.03 "Newsreader";letter-spacing:-.02em;margin-top:28px;max-width:470px}
+#social .cmd{margin-top:30px;font-size:17px}
+#social .art{display:flex;align-items:center;height:640px;padding-left:186px}
+#social .art .pc{zoom:.95}
+
+/* marks and wordmarks */
+.tile-sq{width:1024px;height:1024px;display:grid;place-items:center}
+.tile-sq svg{width:620px;height:620px}
+.tile-dark{background:var(--ink)}
+.tile-wm{width:1600px;height:420px;display:grid;place-items:center}
+.tile-wm .wm{font-size:150px}
+.tile-wm.tile-dark .wm{color:#fff}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- The mark: a UI card whose soft drop shadow (the classic AI tell) has been struck out. -->
-    <symbol id="m" viewBox="2.4 2.4 64 64">
-      <rect x="17" y="17" width="38" height="38" rx="8" fill="#cfcfc9"/>
-      <rect x="8" y="8" width="38" height="38" rx="8" fill="#fff" stroke="currentColor" stroke-width="4.5"/>
-      <path d="M33 60 L60 33" stroke="#1d3bff" stroke-width="6" stroke-linecap="round"/>
+    <filter id="pencil" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+    </filter>
+    <!-- The mark: a UI card with a blue-pencil delete stroke through it, ending in the proofreader's loop. -->
+    <symbol id="mk" viewBox="0 0 64 64">
+      <rect x="4" y="12" width="42" height="42" rx="9" fill="#fff" stroke="#121212" stroke-width="4.5"/>
+      <path d="M-2 35 C 14 31, 34 30, 50 31 C 58 31.5, 62 26, 59 21 C 56 16, 49 19, 51 25 C 53 31, 60 35, 63 40" fill="none" stroke="#2346e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"/>
     </symbol>
-    <symbol id="m-dark" viewBox="2.4 2.4 64 64">
-      <rect x="17" y="17" width="38" height="38" rx="8" fill="#3a3a37"/>
-      <rect x="8" y="8" width="38" height="38" rx="8" fill="#111" stroke="#fff" stroke-width="4.5"/>
-      <path d="M33 60 L60 33" stroke="#4d66ff" stroke-width="6" stroke-linecap="round"/>
+    <symbol id="mk-dark" viewBox="0 0 64 64">
+      <rect x="4" y="12" width="42" height="42" rx="9" fill="#121212" stroke="#fff" stroke-width="4.5"/>
+      <path d="M-2 35 C 14 31, 34 30, 50 31 C 58 31.5, 62 26, 59 21 C 56 16, 49 19, 51 25 C 53 31, 60 35, 63 40" fill="none" stroke="#5c78ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"/>
     </symbol>
   </defs>
 </svg>
 
-<template id="slop">
-  <div class="slop-card">
-    <div class="top"></div>
-    <div class="body">
+<template id="wm"><div class="wm"><svg class="mk"><use href="#mk"/></svg><span>ui-un<span class="slop">slop<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 24 C 28 17, 62 14, 98 19" fill="none" stroke="#2346e8" stroke-width="6" stroke-linecap="round" filter="url(#pencil)"/></svg></span>per</span></div></template>
+<template id="wm-dark"><div class="wm"><svg class="mk"><use href="#mk-dark"/></svg><span>ui-un<span class="slop">slop<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 24 C 28 17, 62 14, 98 19" fill="none" stroke="#5c78ff" stroke-width="6" stroke-linecap="round" filter="url(#pencil)"/></svg></span>per</span></div></template>
+<template id="cmd"><div class="cmd"><b>$</b>npx skills add smaffan21/ui-unslopper</div></template>
+
+<!-- the slop card with blue-pencil edits; mark coordinates are in the card's own pixels -->
+<template id="cut">
+  <div class="pc">
+    <div class="slop-card"><div class="top"></div><div class="body">
       <span class="pill">✨ New · AI powered</span>
       <h3>Supercharge your reading</h3>
       <p>Unlock seamless progress with smart, effortless insights.</p>
       <div class="tiles"><div class="tile">⚡</div><div class="tile">🧠</div><div class="tile">🚀</div></div>
       <div class="gbtn">Get started →</div>
-    </div>
+    </div></div>
+    <svg class="marks" viewBox="-260 -40 810 540" filter="url(#pencil)">
+      <path d="M22 66 C 100 36, 190 88, 268 50 C 298 36, 318 54, 304 66 C 292 76, 280 60, 294 50" stroke-width="4"/>
+      <ellipse cx="165" cy="141" rx="98" ry="19" stroke-width="3.6" transform="rotate(-2 165 141)"/>
+      <path d="M264 136 C 312 124, 350 114, 384 106" stroke-width="3"/>
+      <text x="392" y="112">cut</text>
+      <path d="M68 181 L 262 178 M 106 207 L 226 205" stroke-width="3.6"/>
+      <path d="M64 186 C 20 180, -16 176, -52 176" stroke-width="3"/>
+      <text x="-238" y="183">say what it does</text>
+      <path d="M40 248 C 2 254, -24 262, -52 270" stroke-width="3"/>
+      <text x="-186" y="284">real number?</text>
+      <path d="M70 286 L 260 336 M 260 286 L 70 336" stroke-width="3.6"/>
+      <path d="M26 402 C 120 410, 216 410, 306 400" stroke-width="3.6"/>
+      <text x="316" y="418">no gradient</text>
+      <path d="M44 452 C 18 466, -10 474, -48 478" stroke-width="3"/>
+      <text x="-150" y="486">no glow</text>
+    </svg>
   </div>
 </template>
 <template id="clean">
-  <div class="clean-card">
-    <div class="k">Reading, 20 pages a day</div>
-    <h3>14 days in a row</h3>
+  <div class="clean"><div class="k">Reading, 20 pages a day</div><h3>14 days in a row</h3>
     <p>Your longest run is 31 days. Read today to keep this one going.</p>
     <div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
-    <div class="row"><small>14 of 20 days</small><span class="btn">Log today's pages</span></div>
-  </div>
+    <div class="row"><small>14 of 20 days</small><span class="btn">Log today's pages</span></div></div>
 </template>
 
-<div class="label">banner 1600x900</div>
 <section class="frame" id="banner">
   <div>
-    <div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div>
-    <h1>Your coding agent's UI, without the AI look.</h1>
-    <p>A skill for Claude Code, Codex and Cursor. It studies real products, plans before it touches anything, builds a design system you approve, and checks the result.</p>
+    <div data-t="wm"></div>
+    <h1>A blue pencil for your coding agent's UI.</h1>
+    <p class="sub">It studies real products, plans before it touches anything, cuts what makes UI look AI-made, and checks the result.</p>
+    <div data-t="cmd"></div>
     <div class="modes">Strategy <span>/</span> Build <span>/</span> Refine</div>
   </div>
-  <div class="compare" data-compare></div>
+  <div class="art"><div data-t="cut"></div></div>
 </section>
 
-<div class="label">before-after 1600x900</div>
 <section class="frame" id="before-after">
-  <div class="compare" data-compare></div>
-  <div class="foot"><div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div></div>
+  <div class="L"><div data-t="cut"></div></div>
+  <div class="R"><div data-t="clean"></div></div>
+  <svg class="arrow" viewBox="0 0 150 80" filter="url(#pencil)"><path d="M8 50 C 50 20, 100 18, 138 36 M 116 18 L 140 37 L 114 52" fill="none" stroke="#2346e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="foot"><div data-t="wm"></div><div data-t="cmd"></div></div>
 </section>
 
-<div class="label">social 1280x640</div>
 <section class="frame" id="social">
-  <div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div>
-  <h1>Your coding agent's UI, without the AI look.</h1>
-  <div class="modes">Strategy <span>/</span> Build <span>/</span> Refine</div>
+  <div>
+    <div data-t="wm"></div>
+    <h1>A blue pencil for your coding agent's UI.</h1>
+    <div data-t="cmd"></div>
+  </div>
+  <div class="art"><div data-t="cut"></div></div>
 </section>
 
-<div class="label">mark</div>
-<section class="frame" id="mark-tile"><svg class="mark" style="color:#111"><use href="#m"/></svg></section>
-<section class="frame" id="mark-dark"><svg class="mark"><use href="#m-dark"/></svg></section>
-
-<div class="label">wordmark</div>
-<section class="frame" id="wordmark"><div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div></section>
-<section class="frame" id="wordmark-dark"><div class="wm"><svg class="mark"><use href="#m-dark"/></svg><span>ui-un<span class="slop">slop</span>per</span></div></section>
+<section class="frame tile-sq" id="mark"><svg><use href="#mk"/></svg></section>
+<section class="frame tile-sq tile-dark" id="mark-dark"><svg><use href="#mk-dark"/></svg></section>
+<section class="frame tile-wm" id="wordmark"><div data-t="wm"></div></section>
+<section class="frame tile-wm tile-dark" id="wordmark-dark"><div data-t="wm-dark"></div></section>
 
 <script>
-for (const el of document.querySelectorAll('[data-compare]')) {
-  const a = document.createElement('div'); a.className = 'col';
-  a.innerHTML = '<div class="tag">What agents make by default</div>'; a.append(document.getElementById('slop').content.cloneNode(true));
-  const b = document.createElement('div'); b.className = 'col';
-  b.innerHTML = '<div class="tag after">After ui-unslopper</div>'; b.append(document.getElementById('clean').content.cloneNode(true));
-  el.append(a, b);
-}
+for (const el of document.querySelectorAll('[data-t]')) el.replaceWith(document.getElementById(el.dataset.t).content.cloneNode(true));
 </script>
 </body>
 </html>

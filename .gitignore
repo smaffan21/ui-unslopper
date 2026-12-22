@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+brand/references/**/*.jpg
+brand/references/**/*.png
+brand/references/index.html
+brand/references/capture.out

@@ -1,0 +1,38 @@
+# Design and agent skills
+tasteskill https://tasteskill.dev
+impeccable https://impeccable.style
+addy-skills https://skills.addy.ie
+open-design https://open-design.ai
+getdesign-md https://getdesign.md
+uupm https://www.uupm.cc
+gh-impeccable https://github.com/pbakaus/impeccable
+gh-taste-skill https://github.com/Leonxlnx/taste-skill
+gh-gstack https://github.com/garrytan/gstack
+# Top UI repos
+shadcn https://ui.shadcn.com
+gh-shadcn https://github.com/shadcn-ui/ui
+storybook https://storybook.js.org
+daisyui https://daisyui.com
+penpot https://penpot.app
+onlook https://onlook.com
+hyperframes https://hyperframes.studio
+svelte https://svelte.dev
+# Design apps people use
+figma https://www.figma.com
+framer https://www.framer.com
+linear https://linear.app
+raycast https://www.raycast.com
+excalidraw https://excalidraw.com
+tldraw https://tldraw.dev
+spline https://spline.design
+rive https://rive.app
+mobbin https://mobbin.com
+cursor https://cursor.com
+# Dev brands known for craft
+bun https://bun.sh
+ghostty https://ghostty.org
+zed https://zed.dev
+astro https://astro.build
+posthog https://posthog.com
+resend https://resend.com
+biome https://biomejs.dev
