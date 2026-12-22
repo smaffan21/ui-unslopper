@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ui-unslopper brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111; --ink-2:#4a4a47; --ink-3:#7a7a75;
+  --paper:#ffffff; --paper-2:#f3f3f1; --line:#e4e4e0;
+  --cobalt:#1d3bff;
+  --font:"Schibsted Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#d8d8d4;font-family:var(--font);color:var(--ink);padding:40px;display:grid;gap:40px;justify-items:start}
+.frame{background:var(--paper);position:relative;overflow:hidden}
+.label{font:500 13px/1 var(--font);color:#555;margin-bottom:-28px}
+
+/* Mark */
+.mark{display:block}
+/* Wordmark */
+.wm{display:flex;align-items:center;gap:.32em;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.wm .mark{width:1.05em;height:1.05em}
+.wm .slop{position:relative}
+.wm .slop::after{content:"";position:absolute;left:-.04em;right:-.04em;top:47%;height:.08em;background:var(--cobalt);border-radius:.05em}
+
+/* Banner 1600x900 */
+#banner{width:1600px;height:900px;display:grid;grid-template-columns:680px 1fr;align-items:center;padding:0 0 0 100px;gap:44px}
+#banner .wm{font-size:84px}
+#banner h1{font-size:44px;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:44px;max-width:620px}
+#banner p{font-size:21px;line-height:1.45;color:var(--ink-2);margin-top:22px;max-width:600px}
+.cmd{margin-top:40px;display:inline-flex;align-items:center;gap:14px;font:500 17px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5px solid var(--ink);border-radius:10px;padding:16px 20px}
+.cmd b{color:var(--cobalt);font-weight:500}
+.modes{display:flex;gap:28px;margin-top:34px;font-size:18px;font-weight:600}
+.modes span{color:var(--ink-3);font-weight:500}
+
+/* Compare */
+.compare{position:relative;height:900px;background:var(--paper-2);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:0 44px}
+.col{display:grid;gap:18px;justify-items:center}
+.tag{font-size:16px;font-weight:600;color:var(--ink-3)}
+.tag.after{color:var(--ink)}
+
+/* the slop card (deliberately bad) */
+.slop-card{width:330px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -12px rgba(88,40,220,.35),0 0 0 1px rgba(120,80,255,.15);font-family:Inter,sans-serif;overflow:hidden}
+.slop-card .top{height:120px;background:linear-gradient(135deg,#7c3aed,#db2777 70%,#f59e0b);position:relative}
+.slop-card .top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.45),transparent 55%)}
+.slop-card .body{padding:22px 24px 26px;text-align:center}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7c3aed;background:#f1eaff;border-radius:999px;padding:6px 12px;margin-top:-40px;position:relative;box-shadow:0 6px 16px rgba(124,58,237,.25)}
+.slop-card h3{font-size:24px;font-weight:800;margin-top:14px;letter-spacing:-.02em;background:linear-gradient(90deg,#6d28d9,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slop-card p{font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.5}
+.tiles{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.tile{width:54px;height:54px;border-radius:16px;background:#f3edff;display:grid;place-items:center;color:#7c3aed;font-size:22px;box-shadow:0 8px 18px rgba(124,58,237,.18)}
+.gbtn{margin-top:22px;border-radius:999px;padding:13px 0;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 10px 30px rgba(219,39,119,.45)}
+
+/* the unslopped card */
+.clean-card{width:330px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:26px 26px 24px;font-family:var(--font)}
+.clean-card .k{font-size:14px;font-weight:500;color:var(--ink-3)}
+.clean-card h3{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:8px}
+.clean-card p{font-size:15px;color:var(--ink-2);margin-top:10px;line-height:1.45}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:20px}
+.days i{aspect-ratio:1;border-radius:3px;background:var(--ink)}
+.days i.o{background:var(--line)}
+.days i.t{background:var(--cobalt)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.row small{font-size:13px;color:var(--ink-3)}
+.btn{background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:8px;padding:12px 16px}
+.arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:grid;place-items:center}
+
+/* Social 1280x640 */
+#social{width:1280px;height:640px;display:grid;grid-template-columns:1fr;align-content:center;padding:0 96px}
+#social .wm{font-size:96px}
+#social h1{font-size:40px;font-weight:600;letter-spacing:-.025em;margin-top:38px;max-width:900px;line-height:1.12}
+#social .modes{font-size:22px;margin-top:30px}
+#social .corner{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:1}
+
+/* Mark tile 1024 */
+#mark-tile{width:1024px;height:1024px;display:grid;place-items:center}
+#mark-tile .mark{width:640px;height:640px}
+#mark-dark{width:1024px;height:1024px;display:grid;place-items:center;background:var(--ink)}
+#mark-dark .mark{width:640px;height:640px}
+
+/* Wordmarks */
+#wordmark{width:1600px;height:400px;display:grid;place-items:center}
+#wordmark .wm{font-size:150px}
+#wordmark-dark{width:1600px;height:400px;display:grid;place-items:center;background:var(--ink);color:#fff}
+#wordmark-dark .wm{font-size:150px}
+
+/* Before/after for posts 1600x900 */
+#before-after{width:1600px;height:900px}
+#before-after .compare{height:900px;padding:0 220px;gap:120px}
+#before-after .slop-card,#before-after .clean-card{zoom:1.25}
+#before-after .col{gap:44px}
+#before-after .tag{font-size:20px}
+#before-after .foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center}
+#before-after .foot .wm{font-size:34px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- The mark: a UI card whose soft drop shadow (the classic AI tell) has been struck out. -->
+    <symbol id="m" viewBox="2.4 2.4 64 64">
+      <rect x="17" y="17" width="38" height="38" rx="8" fill="#cfcfc9"/>
+      <rect x="8" y="8" width="38" height="38" rx="8" fill="#fff" stroke="currentColor" stroke-width="4.5"/>
+      <path d="M33 60 L60 33" stroke="#1d3bff" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="m-dark" viewBox="2.4 2.4 64 64">
+      <rect x="17" y="17" width="38" height="38" rx="8" fill="#3a3a37"/>
+      <rect x="8" y="8" width="38" height="38" rx="8" fill="#111" stroke="#fff" stroke-width="4.5"/>
+      <path d="M33 60 L60 33" stroke="#4d66ff" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="slop">
+  <div class="slop-card">
+    <div class="top"></div>
+    <div class="body">
+      <span class="pill">✨ New · AI powered</span>
+      <h3>Supercharge your reading</h3>
+      <p>Unlock seamless progress with smart, effortless insights.</p>
+      <div class="tiles"><div class="tile">⚡</div><div class="tile">🧠</div><div class="tile">🚀</div></div>
+      <div class="gbtn">Get started →</div>
+    </div>
+  </div>
+</template>
+<template id="clean">
+  <div class="clean-card">
+    <div class="k">Reading, 20 pages a day</div>
+    <h3>14 days in a row</h3>
+    <p>Your longest run is 31 days. Read today to keep this one going.</p>
+    <div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+    <div class="row"><small>14 of 20 days</small><span class="btn">Log today's pages</span></div>
+  </div>
+</template>
+
+<div class="label">banner 1600x900</div>
+<section class="frame" id="banner">
+  <div>
+    <div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div>
+    <h1>Your coding agent's UI, without the AI look.</h1>
+    <p>A skill for Claude Code, Codex and Cursor. It studies real products, plans before it touches anything, builds a design system you approve, and checks the result.</p>
+    <div class="modes">Strategy <span>/</span> Build <span>/</span> Refine</div>
+  </div>
+  <div class="compare" data-compare></div>
+</section>
+
+<div class="label">before-after 1600x900</div>
+<section class="frame" id="before-after">
+  <div class="compare" data-compare></div>
+  <div class="foot"><div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div></div>
+</section>
+
+<div class="label">social 1280x640</div>
+<section class="frame" id="social">
+  <div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div>
+  <h1>Your coding agent's UI, without the AI look.</h1>
+  <div class="modes">Strategy <span>/</span> Build <span>/</span> Refine</div>
+</section>
+
+<div class="label">mark</div>
+<section class="frame" id="mark-tile"><svg class="mark" style="color:#111"><use href="#m"/></svg></section>
+<section class="frame" id="mark-dark"><svg class="mark"><use href="#m-dark"/></svg></section>
+
+<div class="label">wordmark</div>
+<section class="frame" id="wordmark"><div class="wm"><svg class="mark" style="color:#111"><use href="#m"/></svg><span>ui-un<span class="slop">slop</span>per</span></div></section>
+<section class="frame" id="wordmark-dark"><div class="wm"><svg class="mark"><use href="#m-dark"/></svg><span>ui-un<span class="slop">slop</span>per</span></div></section>
+
+<script>
+for (const el of document.querySelectorAll('[data-compare]')) {
+  const a = document.createElement('div'); a.className = 'col';
+  a.innerHTML = '<div class="tag">What agents make by default</div>'; a.append(document.getElementById('slop').content.cloneNode(true));
+  const b = document.createElement('div'); b.className = 'col';
+  b.innerHTML = '<div class="tag after">After ui-unslopper</div>'; b.append(document.getElementById('clean').content.cloneNode(true));
+  el.append(a, b);
+}
+</script>
+</body>
+</html>
